@@ -35,6 +35,9 @@ h1 span{display:block;font-size:.48em;letter-spacing:.08em;margin-top:9px}
 .btn.secondary{background:#f4eee8;box-shadow:0 4px 0 #e6ddd5}
 .hidden{display:none!important}
 .result-photo{width:min(100%,420px);max-height:440px;object-fit:contain;display:block;margin:12px auto 18px;border-radius:20px}
+.certificate-photo{display:block;width:100%;height:auto;max-width:900px;margin:18px auto;border-radius:8px;box-shadow:0 12px 30px #6d542522}
+.complete-intro{text-align:center;line-height:1.9;margin:14px auto 20px}
+.complete-actions{display:grid;gap:10px;margin-top:18px}
 .badge{display:inline-block;border-radius:99px;padding:6px 14px;background:#fff1e6;font-size:13px;font-weight:800}
 .result-name{text-align:center;font-size:clamp(30px,8vw,42px);margin:10px 0}
 .result-title{text-align:center;font-size:19px;line-height:1.5}
@@ -76,10 +79,10 @@ footer{text-align:center;color:#a99a90;font-size:11px;margin-top:24px}
 <body>
 <main class="wrap">
 <section id="start" class="card">
-<img class="logo" src="logo.jpeg" alt="じゃじゃめんこロゴ">
+<img class="logo" src="./logo.jpeg?v=3" alt="じゃじゃめんこロゴ">
 <h1>あなたにぴったりのメンバーは誰？<span>じゃじゃめんこ おすすめメンバー診断！</span></h1>
 <p class="lead">個性豊かな5人の中から、あなたにぴったりのメンバーを見つけちゃおう！<br>直感で選ぶだけの全5問！あなたを待っているのは、いったい誰……？</p>
-<img class="group" src="06_group.png" alt="じゃじゃめんこメンバー集合写真">
+<img class="group" src="./06_group.png?v=3" alt="じゃじゃめんこメンバー集合写真">
 <button class="btn" id="startBtn">診断スタート！</button>
 <div class="discovery">
 <h2 class="section-title">🔍 じゃじゃめんこの秘密</h2>
@@ -107,7 +110,7 @@ footer{text-align:center;color:#a99a90;font-size:11px;margin-top:24px}
 <p id="resultCopy" class="result-copy"></p>
 <h3 class="section-title">もっと知りたい！</h3>
 <div id="memberLinks" class="links"></div>
-<button id="shareBtn" class="btn">Xで診断結果をシェア！</button>
+<button id="shareBtn" class="btn">診断結果をシェア！</button>
 <button id="copyBtn" class="btn secondary" type="button">結果をコピー</button>
 <h3 class="section-title">じゃじゃめんこ公式SNS</h3>
 <div class="links">
@@ -120,21 +123,15 @@ footer{text-align:center;color:#a99a90;font-size:11px;margin-top:24px}
 </section>
 
 <section id="complete" class="card hidden" aria-labelledby="completeTitle">
-<div class="badge">ALL HIDDEN ROUTES FOUND</div>
-<h2 id="completeTitle" class="result-name">🎉 CONGRATULATIONS!! 🎉</h2>
-<img class="group" src="06_group.png" alt="じゃじゃめんこメンバー集合写真">
-<p class="result-copy" style="text-align:center">あなたはじゃじゃめんこの秘密を
-すべて見つけてしまったようです……！
-
-5人全員の隠しルートを発見するなんて、
-なかなかのじゃじゃめんこマスター！！
-
-ここまで遊んでくれてありがとう！🌈
-
-これからもじゃじゃめんこをよろしくね！</p>
-<p class="badge">称号：じゃじゃめんこマスター</p>
+<div style="text-align:center"><span class="badge">ALL HIDDEN ROUTES FOUND</span></div>
+<h2 id="completeTitle" class="result-name">🎉 じゃじゃめんこマスター認定！ 🎉</h2>
+<p class="complete-intro">5人全員のシークレットルートを発見！<br>あなたは正真正銘の<strong>じゃじゃめんこマスター</strong>です！</p>
+<img class="certificate-photo" src="./master-certificate.jpeg" alt="じゃじゃめんこマスター認定証">
+<p class="tiny">この認定証は、いつでもこのページから見返すことができます。</p>
+<div class="complete-actions">
 <button id="completeAgainBtn" class="btn" type="button">もう一度診断する</button>
 <button id="completeHomeBtn" class="btn secondary" type="button">診断トップへ戻る</button>
+</div>
 </section>
 <footer>じゃじゃめんこ おすすめメンバー診断</footer>
 </main>
@@ -143,11 +140,11 @@ footer{text-align:center;color:#a99a90;font-size:11px;margin-top:24px}
 
 <script>
 const members = {
- pink:{name:"りあん",color:"🩷",share:"🩷🎀",photo:"02_pink.png",title:"圧倒的存在感！じゃじゃめんこの頼れるリーダー！",copy:"パワフルで存在感抜群！\nステージでは思わず目で追ってしまうような、圧倒的な魅力の持ち主。\n\n頼れるリーダーとしてグループを引っ張る姿にも注目！\n一度知ったら、きっと目が離せなくなるはず！",x:"https://x.com/dolidolixlian",ig:"https://www.instagram.com/dolidolixlian",tt:"https://www.tiktok.com/@dolidolixlian",yt:"https://www.youtube.com/@dolidolixlian",hidden:"ゴリラ",icon:"🦍"},
- yellow:{name:"鳥川ぽんず",color:"💛",share:"💛🐥",photo:"03_yellow.png",title:"ちっちゃくたって、魅力はいっぱい！",copy:"小柄な姿が目を引く、じゃじゃめんこの黄色担当！\n\n親しみやすい雰囲気と、知れば知るほど見えてくるいろんな一面が魅力。\nステージでも普段の姿でも、ついつい気になっちゃう存在かも！",x:"https://x.com/t0rikawap0nzu",ig:"https://www.instagram.com/t0rikawap0nzu",tt:"https://www.tiktok.com/@t0rikawap0nzu",hidden:"小人の国への移住",icon:"🐥"},
- orange:{name:"ちよりあ",color:"🧡",share:"🧡🐟",photo:"05_orange.png",title:"あなたのことを全肯定！元気いっぱいのオレンジ担当！",copy:"明るく感情豊かで、何事にも全力投球！\nちょっぴりポンコツなところもあるけれど、いつだって一生懸命。\n\n頑張った日も、何もできなかった日も、あなたのことを全肯定してくれるかも？\nちなみにコイキングが大好き！🐟",x:"https://x.com/chiyoria_",ig:"https://www.instagram.com/chiyoria_",tt:"https://www.tiktok.com/@chiyoria_",yt:"https://www.youtube.com/@chiyoria0x0",hidden:"コイキング",icon:"🐟"},
- green:{name:"ここそ",color:"💚",share:"💚🍀",photo:"01_green.png",title:"歩くマイナスイオン！ふんわり癒し系メンバー！",copy:"やわらかくて、ほっとするような雰囲気の持ち主。\nそばにいるだけで心が落ち着くような、癒しの魅力がいっぱい！\n\n実はゲーム好きという意外な一面も。\n知れば知るほど気になっちゃうかも！",x:"https://x.com/cho5so_",ig:"https://www.instagram.com/cho5so_",tt:"https://www.tiktok.com/@cho5so_",hidden:"伝説の武器",icon:"⚔️"},
- blue:{name:"ぱうだー",color:"🩵",share:"🩵📖",photo:"04_blue.png",title:"独特の世界観に引き込まれる、不思議な魅力の持ち主！",copy:"独自の感性と、ちょっぴり不思議な世界観が魅力。\n文学少女のような雰囲気を持ち、絵を描くことも得意！\n\n知れば知るほど広がっていく、ぱうだーの不思議な世界。\nぜひ、ぱうだーワールドを覗いてみてください！",x:"https://x.com/tenoridango0",ig:"https://www.instagram.com/tenoridango0",hidden:"不思議な世界の入り口",icon:"🌀"}
+ pink:{name:"りあん",color:"🩷",share:"🩷🎀",photo:"./02_pink.png?v=3",title:"圧倒的存在感！じゃじゃめんこの頼れるリーダー！",copy:"パワフルで存在感抜群！\nステージでは思わず目で追ってしまうような、圧倒的な魅力の持ち主。\n\n頼れるリーダーとしてグループを引っ張る姿にも注目！\n一度知ったら、きっと目が離せなくなるはず！",x:"https://x.com/dolidolixlian",ig:"https://www.instagram.com/dolidolixlian",tt:"https://www.tiktok.com/@dolidolixlian",yt:"https://www.youtube.com/@dolidolixlian",hidden:"ゴリラ",icon:"🦍"},
+ yellow:{name:"鳥川ぽんず",color:"💛",share:"💛🐥",photo:"./03_yellow.png?v=3",title:"ちっちゃくたって、魅力はいっぱい！",copy:"小柄な姿が目を引く、じゃじゃめんこの黄色担当！\n\n親しみやすい雰囲気と、知れば知るほど見えてくるいろんな一面が魅力。\nステージでも普段の姿でも、ついつい気になっちゃう存在かも！",x:"https://x.com/t0rikawap0nzu",ig:"https://www.instagram.com/t0rikawap0nzu",tt:"https://www.tiktok.com/@t0rikawap0nzu",hidden:"小人の国への移住",icon:"🐥"},
+ orange:{name:"ちよりあ",color:"🧡",share:"🧡🐟",photo:"./05_orange.png?v=3",title:"あなたのことを全肯定！元気いっぱいのオレンジ担当！",copy:"明るく感情豊かで、何事にも全力投球！\nちょっぴりポンコツなところもあるけれど、いつだって一生懸命。\n\n頑張った日も、何もできなかった日も、あなたのことを全肯定してくれるかも？\nちなみにコイキングが大好き！🐟",x:"https://x.com/chiyoria_",ig:"https://www.instagram.com/chiyoria_",tt:"https://www.tiktok.com/@chiyoria_",yt:"https://www.youtube.com/@chiyoria0x0",hidden:"コイキング",icon:"🐟"},
+ green:{name:"ここそ",color:"💚",share:"💚🍀",photo:"./01_green.png?v=3",title:"歩くマイナスイオン！ふんわり癒し系メンバー！",copy:"やわらかくて、ほっとするような雰囲気の持ち主。\nそばにいるだけで心が落ち着くような、癒しの魅力がいっぱい！\n\n実はゲーム好きという意外な一面も。\n知れば知るほど気になっちゃうかも！",x:"https://x.com/cho5so_",ig:"https://www.instagram.com/cho5so_",tt:"https://www.tiktok.com/@cho5so_",hidden:"伝説の武器",icon:"⚔️"},
+ blue:{name:"ぱうだー",color:"🩵",share:"🩵📖",photo:"./04_blue.png?v=3",title:"独特の世界観に引き込まれる、不思議な魅力の持ち主！",copy:"独自の感性と、ちょっぴり不思議な世界観が魅力。\n文学少女のような雰囲気を持ち、絵を描くことも得意！\n\n知れば知るほど広がっていく、ぱうだーの不思議な世界。\nぜひ、ぱうだーワールドを覗いてみてください！",x:"https://x.com/tenoridango0",ig:"https://www.instagram.com/tenoridango0",hidden:"不思議な世界の入り口",icon:"🌀"}
 };
 const questions = [
  {q:"どんな人に惹かれる？",a:[["頼りがいがあって、ぐいぐい引っ張ってくれる人","pink"],["一緒にいると自然と笑顔になれる人","yellow"],["どんな自分も肯定してくれる人","orange"],["ゴリラ","hidden:pink"]]},
@@ -160,13 +157,40 @@ const keys=["pink","yellow","orange","green","blue"];
 const hiddenNames={pink:"ゴリラ",yellow:"小人の国",orange:"コイキング",green:"伝説の武器",blue:"不思議な世界"};
 let index=0,answers=[],currentHidden=null,lastResult=null;
 const $=id=>document.getElementById(id);
-function foundSet(){try{return JSON.parse(localStorage.getItem("jajamenko_group_diagnosis_hidden_v1")||"[]")}catch(e){return []}}
-function saveFound(k){const s=new Set(foundSet());s.add(k);localStorage.setItem("jajamenko_group_diagnosis_hidden_v1",JSON.stringify([...s]));renderDiscovery()}
-function renderDiscovery(){
- const found=foundSet();$("discoverGrid").innerHTML=keys.map(k=>`<div class="discover-item ${found.includes(k)?"found":""}"><div class="discover-icon">${found.includes(k)?members[k].color:"?"}</div>${found.includes(k)?members[k].name:"？？？"}</div>`).join("");
- const all=keys.every(k=>found.includes(k));$("completeNote").classList.toggle("hidden",!all);$("completeBtn").classList.toggle("hidden",!all);
+function foundSet(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("jajamenko_group_diagnosis_hidden_v3")||"[]");
+  return Array.isArray(saved)?keys.filter(k=>saved.includes(k)):[];
+ }catch(e){return []}
 }
-function show(id){["start","quiz","result","complete"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function isComplete(){return keys.every(k=>foundSet().includes(k))}
+function saveFound(k){
+ if(!keys.includes(k))return;
+ const s=new Set(foundSet());
+ s.add(k);
+ try{localStorage.setItem("jajamenko_group_diagnosis_hidden_v3",JSON.stringify(keys.filter(key=>s.has(key))));}
+ catch(e){console.warn("発見状況を保存できませんでした",e);}
+ renderDiscovery();
+}
+function renderDiscovery(){
+ const found=foundSet();
+ $("discoverGrid").innerHTML=keys.map(k=>`<div class="discover-item ${found.includes(k)?"found":""}"><div class="discover-icon">${found.includes(k)?members[k].color:"?"}</div>${found.includes(k)?members[k].name:"？？？"}</div>`).join("");
+ const all=found.length===keys.length && isComplete();
+ ["completeNote","completeBtn","completeTeaser"].forEach(id=>{
+  const el=$(id);
+  el.hidden=!all;
+  el.classList.toggle("hidden",!all);
+  el.setAttribute("aria-hidden",String(!all));
+ });
+}
+
+function show(id){
+ // 認定証ページは、5人全員のシークレットルート発見済みの場合のみ表示する。
+ if(id==="complete"&&!isComplete())id="start";
+ ["start","quiz","result","complete"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
+ if(id==="complete")renderDiscovery();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 function renderQuestion(){
  const q=questions[index];$("qLabel").textContent=`QUESTION ${index+1} / 5`;$("qPercent").textContent=`${(index+1)*20}%`;$("progressBar").style.width=`${(index+1)*20}%`;$("questionText").textContent=q.q;
  $("choices").innerHTML=q.a.map((a,i)=>`<button class="choice" data-index="${i}"><span class="num">${["A","B","C","D"][i]}</span>${a[0]}</button>`).join("");
@@ -207,7 +231,8 @@ function hiddenReveal(k){
 }
 function showResult(k,hidden){
  const m=members[k];lastResult=k;
- $("completeTeaser").classList.toggle("hidden",!keys.every(key=>foundSet().includes(key)));
+ const completed=foundSet().length===keys.length && isComplete();
+ $("completeTeaser").hidden=!completed;$("completeTeaser").classList.toggle("hidden",!completed);$("completeTeaser").setAttribute("aria-hidden",String(!completed));
  $("resultPhoto").src=m.photo;$("resultPhoto").alt=m.name;
  $("resultName").textContent=m.color+" "+m.name;$("resultTitle").textContent=m.title;$("resultCopy").textContent=m.copy;
  const links=[["X",m.x],["Instagram",m.ig],["TikTok",m.tt],["YouTube",m.yt]].filter(x=>x[1]);
@@ -215,21 +240,28 @@ function showResult(k,hidden){
  $("shareBtn").onclick=()=>share(m);$("copyBtn").onclick=copyResult;
  show("result");
 }
-function share(m){
+async function share(m){
  const url=location.href.split("#")[0];
- const message=`じゃじゃめんこ おすすめメンバー診断をやってみた！\n\n私におすすめのメンバーは……\n\n${m.color} ${m.name} ${m.share} でした！！\n\nみんなも診断してみてね！\n#じゃじゃめんこ\n${url}`;
- window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(message),"_blank","noopener");
+ const message=`じゃじゃめんこ おすすめメンバー診断をやってみた！\n\n私におすすめのメンバーは……\n\n${m.color} ${m.name} ${m.share} でした！！\n\nみんなも診断してみてね！\n${url}\n#じゃじゃめんこ`;
+ const payload={title:"じゃじゃめんこ おすすめメンバー診断",text:message};
+ if(navigator.share){
+  try{await navigator.share(payload);return;}
+  catch(e){if(e&&e.name==="AbortError")return;}
+ }
+ const xMessage=`${message}\n${url}`;
+ window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(xMessage),"_blank","noopener,noreferrer");
 }
 async function copyResult(){
  if(!lastResult)return;
  const m=members[lastResult];
- const text=`じゃじゃめんこ おすすめメンバー診断の結果！\n私におすすめのメンバーは ${m.color} ${m.name} でした！\n#じゃじゃめんこ`;
+ const url=location.href.split("#")[0];
+ const text=`じゃじゃめんこ おすすめメンバー診断の結果！\n私におすすめのメンバーは ${m.color} ${m.name} ${m.share} でした！\n#じゃじゃめんこ\n${url}`;
  try{await navigator.clipboard.writeText(text);$("copyBtn").textContent="コピーしました！";}
  catch(e){const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();$("copyBtn").textContent="コピーしました！";}
  setTimeout(()=>$("copyBtn").textContent="結果をコピー",1800);
 }
 
-$("startBtn").onclick=start;$("backBtn").onclick=back;$("quitBtn").onclick=()=>show("start");$("againBtn").onclick=start;$("completeBtn").onclick=()=>show("complete");$("resultCompleteBtn").onclick=()=>show("complete");$("completeAgainBtn").onclick=start;$("completeHomeBtn").onclick=()=>show("start");
+$("startBtn").onclick=start;$("backBtn").onclick=back;$("quitBtn").onclick=()=>show("start");$("againBtn").onclick=start;$("completeBtn").onclick=()=>{if(isComplete())show("complete")};$("resultCompleteBtn").onclick=()=>{if(isComplete())show("complete")};$("completeAgainBtn").onclick=start;$("completeHomeBtn").onclick=()=>show("start");
 renderDiscovery();
 </script>
 </body></html>
