@@ -76,10 +76,10 @@ footer{text-align:center;color:#a99a90;font-size:11px;margin-top:24px}
 <body>
 <main class="wrap">
 <section id="start" class="card">
-<img class="logo" src="assets/logo.jpeg" alt="じゃじゃめんこロゴ">
+<img class="logo" src="logo.jpeg" alt="じゃじゃめんこロゴ">
 <h1>あなたにぴったりのメンバーは誰？<span>じゃじゃめんこ おすすめメンバー診断！</span></h1>
 <p class="lead">個性豊かな5人の中から、あなたにぴったりのメンバーを見つけちゃおう！<br>直感で選ぶだけの全5問！あなたを待っているのは、いったい誰……？</p>
-<img class="group" src="assets/06_group.png" alt="じゃじゃめんこメンバー集合写真">
+<img class="group" src="06_group.png" alt="じゃじゃめんこメンバー集合写真">
 <button class="btn" id="startBtn">診断スタート！</button>
 <div class="discovery">
 <h2 class="section-title">🔍 じゃじゃめんこの秘密</h2>
@@ -100,6 +100,7 @@ footer{text-align:center;color:#a99a90;font-size:11px;margin-top:24px}
 
 <section id="result" class="card hidden">
 <div style="text-align:center"><span class="badge">あなたにおすすめのメンバー</span></div>
+<div id="completeTeaser" class="discovery hidden" style="text-align:center;border:2px solid #f5c75e;background:#fff9e8"><h2 class="section-title">🎉 シークレット全5ルート達成！！</h2><p class="tiny">実は、コンプリートしたあなたには特別な特典が用意されています……！</p><button id="resultCompleteBtn" class="btn" type="button">🌈 コンプリート特典を見る</button></div>
 <img id="resultPhoto" class="result-photo" alt="">
 <h2 id="resultName" class="result-name"></h2>
 <p id="resultTitle" class="result-title"></p>
@@ -121,7 +122,7 @@ footer{text-align:center;color:#a99a90;font-size:11px;margin-top:24px}
 <section id="complete" class="card hidden" aria-labelledby="completeTitle">
 <div class="badge">ALL HIDDEN ROUTES FOUND</div>
 <h2 id="completeTitle" class="result-name">🎉 CONGRATULATIONS!! 🎉</h2>
-<img class="group" src="assets/06_group.png" alt="じゃじゃめんこメンバー集合写真">
+<img class="group" src="06_group.png" alt="じゃじゃめんこメンバー集合写真">
 <p class="result-copy" style="text-align:center">あなたはじゃじゃめんこの秘密を
 すべて見つけてしまったようです……！
 
@@ -142,11 +143,11 @@ footer{text-align:center;color:#a99a90;font-size:11px;margin-top:24px}
 
 <script>
 const members = {
- pink:{name:"りあん",color:"🩷",share:"🩷🎀",photo:"assets/02_pink.png",title:"圧倒的存在感！じゃじゃめんこの頼れるリーダー！",copy:"パワフルで存在感抜群！\nステージでは思わず目で追ってしまうような、圧倒的な魅力の持ち主。\n\n頼れるリーダーとしてグループを引っ張る姿にも注目！\n一度知ったら、きっと目が離せなくなるはず！",x:"https://x.com/dolidolixlian",ig:"https://www.instagram.com/dolidolixlian",tt:"https://www.tiktok.com/@dolidolixlian",yt:"https://www.youtube.com/@dolidolixlian",hidden:"ゴリラ",icon:"🦍"},
- yellow:{name:"鳥川ぽんず",color:"💛",share:"💛🐥",photo:"assets/03_yellow.png",title:"ちっちゃくたって、魅力はいっぱい！",copy:"小柄な姿が目を引く、じゃじゃめんこの黄色担当！\n\n親しみやすい雰囲気と、知れば知るほど見えてくるいろんな一面が魅力。\nステージでも普段の姿でも、ついつい気になっちゃう存在かも！",x:"https://x.com/t0rikawap0nzu",ig:"https://www.instagram.com/t0rikawap0nzu",tt:"https://www.tiktok.com/@t0rikawap0nzu",hidden:"小人の国への移住",icon:"🐥"},
- orange:{name:"ちよりあ",color:"🧡",share:"🧡🐟",photo:"assets/05_orange.png",title:"あなたのことを全肯定！元気いっぱいのオレンジ担当！",copy:"明るく感情豊かで、何事にも全力投球！\nちょっぴりポンコツなところもあるけれど、いつだって一生懸命。\n\n頑張った日も、何もできなかった日も、あなたのことを全肯定してくれるかも？\nちなみにコイキングが大好き！🐟",x:"https://x.com/chiyoria_",ig:"https://www.instagram.com/chiyoria_",tt:"https://www.tiktok.com/@chiyoria_",yt:"https://www.youtube.com/@chiyoria0x0",hidden:"コイキング",icon:"🐟"},
- green:{name:"ここそ",color:"💚",share:"💚🍀",photo:"assets/01_green.png",title:"歩くマイナスイオン！ふんわり癒し系メンバー！",copy:"やわらかくて、ほっとするような雰囲気の持ち主。\nそばにいるだけで心が落ち着くような、癒しの魅力がいっぱい！\n\n実はゲーム好きという意外な一面も。\n知れば知るほど気になっちゃうかも！",x:"https://x.com/cho5so_",ig:"https://www.instagram.com/cho5so_",tt:"https://www.tiktok.com/@cho5so_",hidden:"伝説の武器",icon:"⚔️"},
- blue:{name:"ぱうだー",color:"🩵",share:"🩵📖",photo:"assets/04_blue.png",title:"独特の世界観に引き込まれる、不思議な魅力の持ち主！",copy:"独自の感性と、ちょっぴり不思議な世界観が魅力。\n文学少女のような雰囲気を持ち、絵を描くことも得意！\n\n知れば知るほど広がっていく、ぱうだーの不思議な世界。\nぜひ、ぱうだーワールドを覗いてみてください！",x:"https://x.com/tenoridango0",ig:"https://www.instagram.com/tenoridango0",hidden:"不思議な世界の入り口",icon:"🌀"}
+ pink:{name:"りあん",color:"🩷",share:"🩷🎀",photo:"02_pink.png",title:"圧倒的存在感！じゃじゃめんこの頼れるリーダー！",copy:"パワフルで存在感抜群！\nステージでは思わず目で追ってしまうような、圧倒的な魅力の持ち主。\n\n頼れるリーダーとしてグループを引っ張る姿にも注目！\n一度知ったら、きっと目が離せなくなるはず！",x:"https://x.com/dolidolixlian",ig:"https://www.instagram.com/dolidolixlian",tt:"https://www.tiktok.com/@dolidolixlian",yt:"https://www.youtube.com/@dolidolixlian",hidden:"ゴリラ",icon:"🦍"},
+ yellow:{name:"鳥川ぽんず",color:"💛",share:"💛🐥",photo:"03_yellow.png",title:"ちっちゃくたって、魅力はいっぱい！",copy:"小柄な姿が目を引く、じゃじゃめんこの黄色担当！\n\n親しみやすい雰囲気と、知れば知るほど見えてくるいろんな一面が魅力。\nステージでも普段の姿でも、ついつい気になっちゃう存在かも！",x:"https://x.com/t0rikawap0nzu",ig:"https://www.instagram.com/t0rikawap0nzu",tt:"https://www.tiktok.com/@t0rikawap0nzu",hidden:"小人の国への移住",icon:"🐥"},
+ orange:{name:"ちよりあ",color:"🧡",share:"🧡🐟",photo:"05_orange.png",title:"あなたのことを全肯定！元気いっぱいのオレンジ担当！",copy:"明るく感情豊かで、何事にも全力投球！\nちょっぴりポンコツなところもあるけれど、いつだって一生懸命。\n\n頑張った日も、何もできなかった日も、あなたのことを全肯定してくれるかも？\nちなみにコイキングが大好き！🐟",x:"https://x.com/chiyoria_",ig:"https://www.instagram.com/chiyoria_",tt:"https://www.tiktok.com/@chiyoria_",yt:"https://www.youtube.com/@chiyoria0x0",hidden:"コイキング",icon:"🐟"},
+ green:{name:"ここそ",color:"💚",share:"💚🍀",photo:"01_green.png",title:"歩くマイナスイオン！ふんわり癒し系メンバー！",copy:"やわらかくて、ほっとするような雰囲気の持ち主。\nそばにいるだけで心が落ち着くような、癒しの魅力がいっぱい！\n\n実はゲーム好きという意外な一面も。\n知れば知るほど気になっちゃうかも！",x:"https://x.com/cho5so_",ig:"https://www.instagram.com/cho5so_",tt:"https://www.tiktok.com/@cho5so_",hidden:"伝説の武器",icon:"⚔️"},
+ blue:{name:"ぱうだー",color:"🩵",share:"🩵📖",photo:"04_blue.png",title:"独特の世界観に引き込まれる、不思議な魅力の持ち主！",copy:"独自の感性と、ちょっぴり不思議な世界観が魅力。\n文学少女のような雰囲気を持ち、絵を描くことも得意！\n\n知れば知るほど広がっていく、ぱうだーの不思議な世界。\nぜひ、ぱうだーワールドを覗いてみてください！",x:"https://x.com/tenoridango0",ig:"https://www.instagram.com/tenoridango0",hidden:"不思議な世界の入り口",icon:"🌀"}
 };
 const questions = [
  {q:"どんな人に惹かれる？",a:[["頼りがいがあって、ぐいぐい引っ張ってくれる人","pink"],["一緒にいると自然と笑顔になれる人","yellow"],["どんな自分も肯定してくれる人","orange"],["ゴリラ","hidden:pink"]]},
@@ -206,6 +207,7 @@ function hiddenReveal(k){
 }
 function showResult(k,hidden){
  const m=members[k];lastResult=k;
+ $("completeTeaser").classList.toggle("hidden",!keys.every(key=>foundSet().includes(key)));
  $("resultPhoto").src=m.photo;$("resultPhoto").alt=m.name;
  $("resultName").textContent=m.color+" "+m.name;$("resultTitle").textContent=m.title;$("resultCopy").textContent=m.copy;
  const links=[["X",m.x],["Instagram",m.ig],["TikTok",m.tt],["YouTube",m.yt]].filter(x=>x[1]);
@@ -227,7 +229,7 @@ async function copyResult(){
  setTimeout(()=>$("copyBtn").textContent="結果をコピー",1800);
 }
 
-$("startBtn").onclick=start;$("backBtn").onclick=back;$("quitBtn").onclick=()=>show("start");$("againBtn").onclick=start;$("completeBtn").onclick=()=>show("complete");$("completeAgainBtn").onclick=start;$("completeHomeBtn").onclick=()=>show("start");
+$("startBtn").onclick=start;$("backBtn").onclick=back;$("quitBtn").onclick=()=>show("start");$("againBtn").onclick=start;$("completeBtn").onclick=()=>show("complete");$("resultCompleteBtn").onclick=()=>show("complete");$("completeAgainBtn").onclick=start;$("completeHomeBtn").onclick=()=>show("start");
 renderDiscovery();
 </script>
 </body></html>
